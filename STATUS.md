@@ -1,12 +1,14 @@
 # 项目状态
 
-更新日期：2026-11-12（Asia/Shanghai）。
+更新日期：2026-11-16（Asia/Shanghai）。
 
 ## 当前状态
 
 Whisper 工作台已完成 0 到 1 的基础框架搭建。首版已打通录音和媒体导入、本地日语转录、可选 DeepSeek 文本翻译、任务队列与历史、术语建议和人工复核，以及 SRT、VTT、LRC、TXT 导出。原阶段计划中 Phase 0–7 和 Phase 9 的约定范围已完成，Phase 8 按用户要求跳过。
 
-工程约定已整理到新版 [AGENT.md](AGENT.md)，旧版的阶段计划原样保存在 [0 到 1 阶段归档](docs/archive/AGENT-0-to-1.md)。本次更新以文档和归档校验为范围，下文的功能验收沿用原阶段记录。
+工程约定已整理到新版 [AGENT.md](AGENT.md)，旧版的阶段计划原样保存在 [0 到 1 阶段归档](docs/archive/AGENT-0-to-1.md)。
+
+桌面端界面在分支 `redesign/impeccable-frontend` 上完成一轮整体重构：设计词汇与令牌重写并落在 [DESIGN.md](DESIGN.md) 与 `.impeccable/design.json`，样式按层拆分为 `apps/desktop/src/renderer/styles/`，原生下拉与系统确认框改为自绘组件。功能范围与后端接口未变，验收见 7.8。
 
 ## 发布与验收边界
 
@@ -26,6 +28,7 @@ Whisper 工作台已完成 0 到 1 的基础框架搭建。首版已打通录音
 - **7.4 翻译提示词加固与设置页编辑**（已完成，验收见下）。系统提示词改为固定规则 + 可编辑预设两段组装；字幕原文用 `<subtitles>` 边界包裹并转义，设置页可查看、编辑和恢复默认提示词。
 - **7.5 设置页 DeepSeek Key、模型与思考强度**（已完成，验收见下）。设置页可直接填写 API Key、从 DeepSeek 拉取模型列表并选择思考强度；覆盖项保存在用户数据目录，仅翻译任务注入。
 - **7.7 工作台删除历史任务**（已完成，验收见下）。任务列表对已结束任务提供删除按钮，确认后经 `DELETE /api/jobs/{job_id}` 移除任务快照与词表快照；进行中的任务返回 `409` 需先取消。删除只作用于本地任务记录，不删除导入的媒体文件和用户保留的录音副本；选中项回退到剩余任务中最近创建的一条。
+- **7.8 前端整体重构**（已完成，验收见下）。只改渲染层与随产品发布的截图，不动后端接口、任务模型与 IPC 契约。设计词汇重写为「安静的本地字幕机器」，令牌与组件规格落在 `DESIGN.md` 与 `.impeccable/design.json`；样式拆成 `styles/{tokens,base,shell,controls,pages}.css`；新增自绘 `Select.tsx` 与 `ConfirmDialog.tsx` 取代原生下拉和 `window.confirm`；录音电平条改为按人声频段对数分频。
 
 
 ## 0 到 1 阶段历史记录
@@ -233,8 +236,26 @@ Whisper 工作台已完成 0 到 1 的基础框架搭建。首版已打通录音
 ### 7.7 工作台删除历史任务
 
 - 后端新增 `DELETE /api/jobs/{job_id}`：`JobStore.delete` 在同一事务删除 `jobs` 与 `job_glossaries` 快照，`JobManager.delete_job` 在锁内校验任务已结束。`succeeded/failed/cancelled` 返回 `204`，`queued/running` 返回 `409`（提示先取消），未知任务返回 `404`；鉴权沿用 sidecar 令牌中间件。
-- 桌面端新增 `deleteJob` IPC 与主进程实现：删除成功后向渲染器发送 `job-removed`，Zustand store 移除任务并在被删任务仍选中时回退到剩余任务中最近创建的一条。任务列表只对已结束任务显示删除按钮，`window.confirm` 说明会移除任务记录和已保存字幕、但不删除本地媒体与保留的录音副本；成功提示「任务已删除。」。
+- 桌面端新增 `deleteJob` IPC 与主进程实现：删除成功后向渲染器发送 `job-removed`，Zustand store 移除任务并在被删任务仍选中时回退到剩余任务中最近创建的一条。任务列表只对已结束任务显示删除按钮，确认框说明会移除任务记录和已保存字幕、但不删除本地媒体与保留的录音副本；成功提示「任务已删除。」。（本轮实现时为 `window.confirm`，7.8 起改为壳内玻璃浮层 `ConfirmDialog.tsx`，文案与语义不变。）
 - 自动化：`backend/tests/test_jobs.py` 新增删除终态任务（返回 `204`、查询 `404`、两张表记录清空、重复删除 `404`）与删除运行/排队任务（`409`、任务保留并在放行后完成）用例，鉴权用例补充 `DELETE`；`apps/desktop/tests/desktop.test.ts` 新增选中项回退 1 例（共 12 项）。
 - `apps/desktop/scripts/smoke.mjs` 扩展：在已有两个任务的隔离 profile 中选中较早任务、确认删除，断言列表只剩 1 条、选中项回退到剩余任务、`listJobs()` 与后端记录同步、删除未知任务返回中文错误；随后重启，断言只恢复未删除的任务。冒烟输出「通过：工作台确认删除历史任务，列表、选中项与后端记录同步更新」与「已删除任务不再出现」。
 - 检查：`check_repository.py`、`ruff check backend scripts`、`ruff format --check backend scripts` 通过；`pytest -q`（`TMPDIR=data/tmp`）149 passed；桌面端 `lint`、`typecheck`、`build` 通过，`pnpm test` 12 passed；`env -u ELECTRON_RUN_AS_NODE pnpm --dir apps/desktop smoke` 通过（含删除步骤与重启恢复）。
 - 未执行：真实模型转录完成的较长任务删除后的人工复核（删除逻辑与任务内容无关，本轮用合成信号冒烟覆盖删除与重启持久化）。
+
+### 7.8 前端整体重构
+
+分支 `redesign/impeccable-frontend`。只改渲染层、验收脚本与随产品发布的截图；后端接口、任务模型、IPC 契约与 `shared/api.ts` 未动。
+
+- **设计系统**：`DESIGN.md` 按 impeccable 规范重写（北极星「安静的本地字幕机器」、颜色/字体/布局/层次/形状/组件八节、5 条命名规则与 9 条 Don't）；`.impeccable/design.json` 同步为 schemaVersion 2，含 25 条 colorMeta 色调梯度与 11 个自包含组件示例。表面契约 `.impeccable/surfaces/src-renderer-app-tsx.md` 取代旧的 `apps-desktop-src-renderer-app-tsx.md`（同一目标，slug 随工具版本变化）。
+- **样式分层**：`styles.css` 从 294 行内联规则改为 14 行只做 `@import` 的入口，规则拆入 `styles/tokens.css`（令牌）、`base.css`（重置与排版）、`controls.css`（全站控件）、`shell.css`（外壳，玻璃只在这里）、`pages.css`（四页实底正文）。玻璃仍只用于左栏、顶栏、弹窗与浮层，正文实底，`prefers-reduced-transparency` 退实色的承诺未变。
+- **自绘下拉 `Select.tsx`**：替换全部 14 处原生 `<select>` 调用点（新建 4、工作台 2、术语表 4、设置 4；同一时刻可见 11 个，另 3 处随批量模式或 DeepSeek 卡片展开才渲染，故全站体检为 11 × 2 主题 = 22 个）。原因是原生弹出层由系统绘制，CSS 管不到——实测浅色主题下选中项仍是 Windows 系统蓝 `rgb(25,103,210)`，而 `getComputedStyle` 报的是作者的紫色，只有量像素才看得出来；`::picker(select)` 在本项目 Chromium 156 上能解析但不匹配。组件用 combobox + listbox 模式自绘，列表经 `createPortal` 挂到 `body` 并用 `position: fixed` + 触发器实测坐标（页面容器普遍 `overflow: hidden`，留在原地会被裁掉），空间不足自动向上展开；保留 ↑↓ / Home / End / Enter / Space / Esc / Tab 与 700ms 首字母跳转，`aria-expanded`、`aria-controls`、`aria-activedescendant` 齐全，关闭后焦点归还触发器。`<label>` 包裹 `<button>` 不建立读屏关联，因此每个调用点都显式写了 `aria-label`。
+- **确认浮层 `ConfirmDialog.tsx`**：替换 `JobList` 与 `GlossaryPanel` 的 `window.confirm`，改用壳内 Glasswork 玻璃 `alertdialog`（`aria-modal`、`aria-labelledby`/`aria-describedby`、Tab 循环、Esc 取消、关闭归还焦点）。文案与删除语义不变。
+- **录音电平 `useMicLevel.ts`**：改为按人声频段 85–8000 Hz 对数分频、每段取峰值。原先线性分频把语音能量全塞进第一条，其余常年贴地。`capture-recording.mjs` 每 200ms 采样一次，实测峰值 16 条中 12 条高于 4px 基线（`.impeccable/review/rec.log`）。
+- **其他渲染层改动**：左栏加产品徽标与「音频留在本机」页脚，顶栏加分隔线，模型缺失提示改用 `.notice.warn`，任务列表与字幕复核的空状态统一到 `.empty-state` 并补引导文案，字幕左右列加 `reference`/`current` 语义类。
+- **修掉的缺陷**：`select:focus` 用 `background` 简写会连带重置 `background-image/repeat/position`，把单个下拉箭头变成满框平铺（用户报告）——改为只写 `background-color`。
+- **自动化**：`smoke.mjs` 的 5 处 `selectOption()` 改为 `chooseOption()` 驱动自绘 listbox，删除步骤改为断言 `alertdialog` 的标题与正文再点确认；新增 `verify-select-all.mjs`（四页 × 两主题 × 展开态，断言 aria 属性、视口内、选中项紫软底 `rgb(228,224,251)`/`rgb(52,48,92)`、字重 640、Esc 关闭并归还焦点，且 0 命中必须失败以免脚本空转）、`verify-nav.mjs`、`verify-dialog.mjs`、`verify-dialog-cdp.mjs`；新增 `capture-docs.mjs`（刷新发布截图并把本机绝对路径换成占位路径）、`capture-review.mjs`、`capture-bench.mjs`、`capture-recording.mjs`。所有截图脚本先 `win.show()`：冒烟模式下窗口是 `show:false`，隐藏窗口不出合成帧，CDP 截图会永久等待。
+- **发布截图**：README 三张与 `docs/images` 三张按新界面重拍，设置页里的本机绝对路径替换为 `C:\WhisperWorkbench\...` 占位路径；6 张 PNG 均经 `impeccable embed-prompt` 写入出处（`--scan` 两个目录各 3 张、0 缺失）。
+- **检查（2026-11-16，实际执行）**：`tsc -p tsconfig.main.json --noEmit` 与 `tsc -p tsconfig.json --noEmit` 均 0 错误；`eslint src tests scripts/{smoke,verify-*,capture-*}.mjs --max-warnings 0` 通过；`node --test tests/*.test.ts` 12 passed；`vite build` 成功（CSS 33.50 kB / JS 206.13 kB）；`node scripts/smoke.mjs` 六个阶段全通过（窗口/IPC/本地服务/两种 Glasswork 材质、词表导入与高亮、模拟麦克风录音、四格式导出与覆盖策略、确认删除历史任务、退出清理与重启恢复）；`node scripts/verify-select-all.mjs` 共检查 22 个下拉框 PASS；`impeccable detect apps/desktop/src/renderer` 无正则类命中；`python scripts/check_repository.py` 与 `git diff --cached --check` 通过。
+- **环境说明**：本机 `.venv/Scripts/python.exe` 是 uv 的 trampoline，指向的 `cpython-3.10-windows-x86_64-none`  junction 在本机不可用（`uv trampoline failed to spawn Python child process`），桌面端因此起不来本地服务。本轮检查改用真实解释器 `cpython-3.10.21-windows-x86_64-none/python.exe`，配合 `PYTHONHOME` 与 `PYTHONPATH=<repo>/.venv/Lib/site-packages`、`JP_WORKBENCH_PYTHON` 覆盖运行，未改动 `.venv` 与任何全局配置。这是本机环境问题，不是本轮代码引入的。
+- **未执行**：真实模型转录（本机无模型权重，冒烟用合成信号，转录 0 段，环回翻译 mock 分支未触发）；`pytest`/`ruff`（本轮未改 Python 代码，未复跑）；打包版与 macOS 构建；`hero.svg` 仍用旧紫 `#6C5CE7`（48 处），属营销插图，本轮未纳入重构范围。
+- **待用户决定**：10 个一次性排查脚本（`probe-picker-css/selector/structure`、`measure-picker`、`measure-picker-pixels`、`probe-select-picker`、`verify-picker`、`verify-select`、`debug-mic`、`debug-import`）与工具中间产物 `.impeccable/brief-body.md` 留在工作区未提交，其中 3 个有未使用变量的 lint 报错，删除前需用户确认。

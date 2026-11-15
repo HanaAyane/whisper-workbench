@@ -1,0 +1,114 @@
+/*
+ * 设计令牌：Whisper工作台。
+ * 世界由 PRODUCT.md 钉死——冷调纸面、单一紫色主操作、Glasswork 玻璃只在栏与浮层。
+ * 所有文本配对对比度 ≥ 4.5:1（浅色正文在 paper/surface/control/quiet 上验证过）。
+ */
+:root {
+  color-scheme: light;
+
+  /* 字体：系统无衬线承载界面；等宽只给时间码、数值和提示词代码。 */
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Yu Gothic UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Consolas", "Microsoft YaHei UI", monospace;
+
+  /* 纸面与墨色 */
+  --paper: #f4f6fb;
+  --surface: #f9fafd;
+  --control: #f3f5fb;
+  --quiet: #e9edf6;
+  --hover: #edf0f8;
+  --active: #e3e8f4;
+  --text: #171b28;
+  --muted: #3a4358;
+  --faint: #5a6478;
+  --line: #d5dbe8;
+  --line-soft: #e4e8f2;
+
+  /* 主操作：紫。只用于主按钮、当前选中、进度与焦点。 */
+  --accent: #4d42b8;
+  --accent-strong: #3d3396;
+  --accent-ink: #3c328f;
+  --accent-soft: #e4e0fb;
+  --accent-softer: #efedfc;
+  --on-accent: #ffffff;
+
+  /* 语义状态：深字 + 软底，正文区不铺玻璃。 */
+  --status: #0e5340;
+  --status-soft: #dcefe6;
+  --error: #7c2038;
+  --error-soft: #f7e3e9;
+  --warn: #6b4a00;
+  --warn-soft: #f5ead0;
+
+  /* 术语高亮：琥珀。 */
+  --mark: #f1dd95;
+  --mark-ink: #3d2c02;
+
+  /* 玻璃实色退路（prefers-reduced-transparency / forced-colors）。 */
+  --rail-solid: #e7ebf4;
+
+  /* 玻璃引擎参数（Glasswork lens 读取）。 */
+  --u: 1px;
+  --l-blur: 6;
+  --l-sat: 1.45;
+  --l-bri: 1.05;
+  --d-blur: 8;
+  --d-sat: 1.2;
+  --d-bri: .72;
+  --d-tint: #161820;
+
+  /* 圆角：控件 8，容器 10，浮层 14。 */
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+
+  /* 间距节奏：紧组 4/8，段落 12/16，区块 20/24。 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+
+  /* 动效：150–220ms，指数缓出；状态变化才动。 */
+  --t-fast: 120ms;
+  --t-base: 180ms;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #191c26;
+  --surface: #1f2330;
+  --control: #262b3b;
+  --quiet: #232838;
+  --hover: #262c3d;
+  --active: #2c3347;
+  --text: #f3f5ff;
+  --muted: #c5cbe0;
+  --faint: #9aa2bc;
+  --line: #3a4158;
+  --line-soft: #2d3348;
+
+  --accent: #b1a6ff;
+  --accent-strong: #c8bfff;
+  --accent-ink: #e4e0ff;
+  --accent-soft: #34305c;
+  --accent-softer: #2a2747;
+  --on-accent: #1b1733;
+
+  --status: #9ee4cb;
+  --status-soft: #1d3a31;
+  --error: #ffb7c6;
+  --error-soft: #43222d;
+  --warn: #eec877;
+  --warn-soft: #3d331c;
+
+  --mark: #efce73;
+  --mark-ink: #352602;
+
+  --rail-solid: #222633;
+}

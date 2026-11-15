@@ -73,15 +73,17 @@ export function App() {
   return <div className="app-shell">
     <div className="scene" aria-hidden="true" />
     <Glass className="rail">
-      <div className="mark"><AudioWaveform size={16} /><span>{APP_NAME}</span></div>
+      <div className="mark"><span className="mark-badge"><AudioWaveform size={15} /></span><span>{APP_NAME}</span></div>
       <nav aria-label="主导航">
         {primary.map(({ id, label, icon: Icon }) => <button key={id} type="button" aria-current={page === id ? 'page' : undefined} onClick={() => setPage(id)}><Icon size={16} />{label}</button>)}
         <button type="button" className="rail-end" aria-current={page === 'settings' ? 'page' : undefined} onClick={() => setPage('settings')}><Settings2 size={16} />设置</button>
       </nav>
+      <div className="rail-foot"><ShieldCheck size={12} />音频留在本机</div>
     </Glass>
     <div className="column">
       <Glass className="topbar">
         <span className={`connection ${connection}`} role="status"><i />{connection === 'online' ? '本地服务就绪' : connection === 'loading' ? '正在连接' : '本地服务离线'}</span>
+        <span className="divider" aria-hidden="true" />
         <span className="local-note"><ShieldCheck size={14} />本地处理音频</span>
         <div className="top-actions">
           <button type="button" className="icon-button" title="刷新本地服务" aria-label="刷新本地服务" disabled={connection === 'loading'} onClick={() => void refresh()}><RotateCw size={16} /></button>
@@ -123,7 +125,7 @@ export function App() {
 }
 
 function ModelWarning({ catalog, onError, onSettings }: { catalog: ModelCatalog | null; onError(message: string): void; onSettings(): void }) {
-  return <div className="notice" role="status">
+  return <div className="notice warn" role="status">
     <CircleAlert size={16} />
     <span>{catalog?.source === 'discovery'
       ? '未找到可用的日语转录模型。请把本地 CT2 模型放入安装目录的 model/ 子目录，再在设置页重新扫描。'

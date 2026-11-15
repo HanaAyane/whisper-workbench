@@ -1,0 +1,248 @@
+/* 控件层：全站统一的按钮、输入、选择器、进度、标签词汇。 */
+
+/* ---------- 按钮 ---------- */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--control);
+  font-size: 13px;
+  font-weight: 620;
+  white-space: nowrap;
+  transition: background var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-fast) var(--ease-out);
+}
+button:hover:not(:disabled) { background: var(--hover); border-color: var(--faint); }
+button:active:not(:disabled) { background: var(--active); }
+button:disabled { opacity: .5; }
+button svg { flex-shrink: 0; }
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 1px 2px rgb(23 27 40 / .18);
+}
+button.primary:hover:not(:disabled) { background: var(--accent-strong); border-color: var(--accent-strong); }
+button.primary:active:not(:disabled) { filter: brightness(.94); }
+
+/* 危险主操作：实底红，白字（深色主题用深字）。 */
+button.danger-solid {
+  background: var(--error);
+  border-color: var(--error);
+  color: #fff;
+}
+button.danger-solid:hover:not(:disabled) { filter: brightness(1.1); }
+:root[data-theme="dark"] button.danger-solid { color: #2a1218; }
+
+button.small { min-height: 28px; padding: 3px 10px; font-size: 12px; }
+button.mini { min-height: 22px; padding: 1px 8px; font-size: 11px; border-radius: 6px; }
+
+button.icon-button {
+  width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  border-radius: var(--r-sm);
+}
+button.icon-button:hover:not(:disabled) { background: var(--hover); color: var(--text); border-color: transparent; }
+button.icon-button.danger:hover:not(:disabled) { background: var(--error-soft); color: var(--error); }
+
+/* 玻璃表面上的按钮：透明底，继承玻璃墨色。 */
+.glass button.icon-button { color: inherit; opacity: .82; }
+.glass button.icon-button:hover:not(:disabled) { background: var(--row-hover); opacity: 1; }
+
+/* ---------- 输入 ---------- */
+input:not([type="checkbox"]), select, textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  transition: border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out);
+}
+input:not([type="checkbox"]):hover:not(:disabled),
+select:hover:not(:disabled),
+textarea:hover:not(:disabled) { border-color: var(--faint); }
+/* 只改 background-color。用 background 简写会连带重置 background-image /
+   repeat / position，把 select 的单个箭头变成满框平铺。 */
+input:not([type="checkbox"]):focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  background-color: var(--surface);
+}
+input:disabled, select:disabled, textarea:disabled { opacity: .55; background-color: var(--quiet); }
+textarea { resize: vertical; line-height: 1.6; }
+input[type="checkbox"] { width: 15px; height: 15px; margin: 0; flex-shrink: 0; }
+
+/* ---------- 自绘下拉（Select.tsx） ----------
+   原生 <select> 的弹出层由系统绘制，CSS 管不到：实测浅色主题下选中项
+   仍是 Windows 系统蓝 rgb(25,103,210)，而 getComputedStyle 却报作者的紫色。
+   ::picker(select) 在本项目的 Chromium 156 上能解析但不匹配。
+   所以触发器与列表都自己画，配色完全跟随主题。 */
+.select { position: relative; min-width: 0; }
+.select-trigger {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 10px;
+  gap: 8px;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  transition: border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+}
+.select-trigger:hover:not(:disabled) { background-color: var(--surface); border-color: var(--faint); }
+.select-trigger:active:not(:disabled) { background-color: var(--surface); }
+.select.open .select-trigger { border-color: var(--accent); }
+.select-trigger:disabled { opacity: .55; background-color: var(--quiet); }
+.select-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-value.placeholder { color: var(--faint); }
+.select-arrow { flex-shrink: 0; color: var(--faint); transition: transform var(--t-fast) var(--ease-out); }
+.select.open .select-arrow { transform: rotate(180deg); color: var(--accent-ink); }
+
+/* 浮层挂在 body 上（createPortal），坐标由 Select.tsx 按触发器实测位置写入。 */
+.select-list {
+  position: fixed;
+  z-index: 60;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(16 18 32 / .16);
+  animation: select-in var(--t-fast) var(--ease-out);
+}
+:root[data-theme="dark"] .select-list { box-shadow: 0 8px 24px rgb(0 0 0 / .5); }
+
+.select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+.select-option-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-option svg { flex-shrink: 0; color: var(--accent-ink); }
+.select-option.active { background: var(--hover); }
+.select-option.selected { background: var(--accent-soft); color: var(--accent-ink); font-weight: 640; }
+.select-option.selected.active { background: var(--accent-soft); }
+.select-option.disabled { color: var(--faint); cursor: default; }
+
+@keyframes select-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 界面已全部改用 Select.tsx，没有原生 <select> 了。
+   保留一条兜底：将来若有原生 select 漏进来，至少不会满框平铺箭头。 */
+select { appearance: none; -webkit-appearance: none; }
+
+
+/* ---------- 标签与徽章 ---------- */
+.label-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: var(--control);
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.label-pill.ok { background: var(--status-soft); border-color: transparent; color: var(--status); }
+.label-pill.bad { background: var(--error-soft); border-color: transparent; color: var(--error); }
+
+/* ---------- 进度 ---------- */
+progress {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  border-radius: 100px;
+  overflow: hidden;
+  background: var(--quiet);
+  accent-color: var(--accent);
+}
+progress::-webkit-progress-bar { background: var(--quiet); border-radius: 100px; }
+progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 100px;
+  transition: width var(--t-base) var(--ease-out);
+}
+progress::-moz-progress-bar { background: var(--accent); border-radius: 100px; }
+
+/* ---------- 行内布局 ---------- */
+.button-row { display: flex; align-items: center; gap: 8px; }
+.inline { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 560; }
+.stack { display: grid; gap: 6px; margin-top: 4px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+/* ---------- 面板标题 ---------- */
+.pane-heading { display: grid; gap: 2px; min-width: 0; }
+.pane-heading p { color: var(--muted); font-size: 12px; font-weight: 520; }
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* ---------- 空状态 ---------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 24px 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.empty-state svg { color: var(--faint); opacity: .8; }
+.empty-state strong { color: var(--text); font-size: 13px; }
+.empty-state p { font-size: 12px; max-width: 34ch; }
+
+/* ---------- 通知条（正文内，实底） ---------- */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.notice > svg { flex-shrink: 0; }
+.notice span { flex: 1; min-width: 0; }
+.notice.error { background: var(--error-soft); border-color: transparent; color: var(--error); }
+.notice.success { background: var(--status-soft); border-color: transparent; color: var(--status); }
+.notice.warn { background: var(--warn-soft); border-color: transparent; color: var(--warn); }
+.notice button { flex-shrink: 0; }

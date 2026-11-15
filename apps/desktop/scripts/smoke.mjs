@@ -138,9 +138,9 @@ try {
   })
   await page.locator('#smoke-file').setInputFiles(audio)
   if (expectSpeech) {
-    await page.getByLabel('处理模式').selectOption('translate')
+    await chooseOption(page, '处理模式', 'translate')
     await page.getByText(/待翻译字幕文本会发送到本机配置的 DeepSeek API/).waitFor()
-    await page.getByLabel('应用词表').selectOption('phase5-smoke')
+    await chooseOption(page, '应用词表', 'phase5-smoke')
   }
   await page.getByRole('button', { name: '开始处理', exact: true }).click()
   const job = await finishedJob(page, 2)
@@ -182,16 +182,16 @@ try {
   ]) {
     const savePath = join(temporary, `字幕.${format}`)
     await app.evaluate(({ dialog }, path) => { dialog.showSaveDialog = async () => ({ canceled: false, filePath: path }) }, savePath)
-    await page.getByLabel('字幕格式').selectOption(format)
+    await chooseOption(page, '字幕格式', format)
     const save = page.getByRole('button', { name: '选择位置并保存' })
     if (format === 'srt') {
       await writeFile(savePath, '旧文件')
       await save.click()
       await page.getByRole('alert').getByText(/同名文件已存在/).waitFor()
       assert.equal(await readFile(savePath, 'utf8'), '旧文件')
-      await page.getByLabel('覆盖策略').selectOption('replace')
+      await chooseOption(page, '覆盖策略', 'replace')
     } else {
-      await page.getByLabel('覆盖策略').selectOption('preserve')
+      await chooseOption(page, '覆盖策略', 'preserve')
     }
     await save.click()
     await page.getByText(`字幕已保存至 ${savePath}`, { exact: true }).waitFor()
@@ -211,11 +211,12 @@ try {
   await page.getByRole('button', { name: '工作台', exact: true }).click()
   const olderRow = page.locator('.job-row').filter({ hasText: recordedJob.name })
   await olderRow.locator('.job-select').click()
-  const confirmPrompt = page.evaluate(() => new Promise((resolve) => {
-    window.confirm = (message) => { resolve(message); return true }
-  }))
   await page.getByRole('button', { name: `删除任务 ${recordedJob.name}`, exact: true }).click()
-  assert.match(String(await confirmPrompt), /删除任务/)
+  const confirmDialog = page.getByRole('alertdialog')
+  await confirmDialog.waitFor()
+  assert.match(await confirmDialog.locator('#confirm-title').textContent(), /删除任务/)
+  assert.match(await confirmDialog.locator('#confirm-body').textContent(), /不可撤销/)
+  await confirmDialog.getByRole('button', { name: '删除任务', exact: true }).click()
   await page.getByText('任务已删除。', { exact: true }).waitFor()
   await page.waitForFunction(() => document.querySelectorAll('.job-row').length === 1)
   assert.equal(await page.locator('.job-row.selected strong').textContent(), job.name)
@@ -256,6 +257,16 @@ try {
   if (dirname(temporary) === output && location.startsWith('session-') && !location.includes(sep)) {
     await rm(temporary, { recursive: true, force: true, maxRetries: 4, retryDelay: 300 })
   }
+}
+
+// 下拉是自绘 listbox（原生 select 的弹出层无法用 CSS 上色），驱动方式随之改变。
+async function chooseOption(page, label, value) {
+  const trigger = page.getByRole('combobox', { name: label, exact: true })
+  await trigger.click()
+  const list = page.getByRole('listbox', { name: label, exact: true })
+  await list.waitFor()
+  await list.locator(`[role="option"][data-value="${value}"]`).click()
+  await list.waitFor({ state: 'detached' })
 }
 
 async function finishedJob(page, count) {

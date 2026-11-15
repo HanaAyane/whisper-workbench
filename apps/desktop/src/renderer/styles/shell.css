@@ -1,0 +1,227 @@
+/* 外壳：背景照片、左栏、顶栏、浮层。玻璃只在这里出现（PRODUCT.md 钉死）。 */
+
+/* 低调窗边照片：只从左栏与顶栏透出来。 */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #243044 url("../assets/ground.jpg") center / cover no-repeat;
+}
+:root:not([data-theme="dark"]) .scene { filter: brightness(1.55) saturate(.78) contrast(.94); }
+:root[data-theme="dark"] .scene { filter: brightness(.78) saturate(.88); }
+
+.app-shell {
+  position: relative;
+  z-index: 0;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* ---------- 玻璃表面共性 ---------- */
+.rail, .topbar, .toast {
+  --floor: .8;
+  --radius: 0;
+  color: var(--text);
+  background: color-mix(in srgb, white 84%, transparent);
+}
+:root[data-theme="dark"] .rail,
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .toast {
+  --floor: .88;
+  background: color-mix(in srgb, #12141c 90%, transparent);
+}
+.toast { --radius: 14; }
+
+/* ---------- 左栏 ---------- */
+.rail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 10px 8px 8px;
+  border-right: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.mark .mark-badge {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.mark span { min-width: 0; overflow-wrap: anywhere; }
+
+.rail nav { display: flex; flex-direction: column; gap: 2px; flex: 1; min-height: 0; }
+.rail nav button {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 9px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+}
+.rail nav button:hover:not(:disabled) { background: var(--row-hover); }
+.rail nav button[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 660;
+}
+.rail nav button[aria-current="page"] svg { color: var(--accent-ink); }
+.rail .rail-end { margin-top: auto; }
+.rail .rail-foot {
+  padding: 8px 10px 2px;
+  font-size: 11px;
+  /* 实色而非透明度估算：浅/深玻璃上都稳过 4.5:1。 */
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.rail .rail-foot svg { color: var(--status); }
+
+/* ---------- 右列 ---------- */
+.column { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 6px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+.top-actions { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+
+.connection, .local-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 620;
+  white-space: nowrap;
+}
+.connection { color: var(--muted); }
+.connection i {
+  width: 7px; height: 7px; border-radius: 100%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent);
+}
+.connection.online, .local-note { color: var(--status); }
+.connection.offline { color: var(--error); }
+.connection.loading i { animation: pulse 1.4s var(--ease-out) infinite; }
+.local-note svg { opacity: .9; }
+.topbar .divider { width: 1px; height: 16px; background: color-mix(in srgb, var(--line) 80%, transparent); }
+
+/* ---------- 工作区 ---------- */
+.workspace {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.page-sheet {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--text);
+  overflow: hidden;
+}
+
+/* ---------- 浮层通知（玻璃） ---------- */
+.toast {
+  position: absolute;
+  z-index: 5;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  animation: toast-in var(--t-base) var(--ease-out);
+}
+.toast .notice { margin: 0; background: transparent; border: 0; color: inherit; padding: 8px 10px; }
+.toast .notice.error { color: var(--error); }
+.toast .notice.success { color: var(--status); }
+.toast .icon-button { color: inherit; opacity: .8; }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+/* ---------- 确认浮层（玻璃） ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.modal-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(16 18 32 / .38);
+  animation: scrim-in var(--t-base) var(--ease-out);
+}
+:root[data-theme="dark"] .modal-scrim { background: rgb(0 0 0 / .52); }
+.modal-panel {
+  --radius: 14;
+  --floor: .9;
+  position: relative;
+  width: min(420px, 100%);
+  animation: modal-in var(--t-base) var(--ease-out);
+}
+:root[data-theme="dark"] .modal-panel { --floor: .94; }
+.modal-body { display: grid; gap: 10px; padding: 20px; }
+.modal-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.modal-icon.danger { background: var(--error-soft); color: var(--error); }
+.modal-body h2 { font-size: 15px; }
+.modal-message { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.modal-message p { overflow-wrap: anywhere; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+@keyframes scrim-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- 降低透明度：玻璃退实色 ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass[data-kind="dark"] {
+    background: var(--rail-solid);
+    color: var(--text);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+  }
+  .scene { filter: none; }
+}

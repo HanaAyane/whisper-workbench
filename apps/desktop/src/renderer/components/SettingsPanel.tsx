@@ -6,6 +6,7 @@ import type {
 } from '../../shared/api'
 import { errorText } from '../format'
 import { useWorkbench } from '../store'
+import { Select } from './Select'
 
 function missingFiles(files: { path: string; ok: boolean }[]): string {
   return files.filter((file) => !file.ok).map((file) => file.path.split(/[\\/]/).pop() ?? file.path).join('、')
@@ -185,12 +186,10 @@ export function SettingsPanel({ catalog, onCatalog, onError }: {
     </section>
     <section className="settings-card">
       <div className="pane-heading"><h2>推理配置</h2><p>应用于新任务</p></div>
-      <label>推理设备<select value={device ?? ''} onChange={(event) => setDevice(event.target.value as Device || null)}>
-        <option value="">服务默认</option><option value="auto">自动</option><option value="cpu">CPU</option><option value="cuda">CUDA</option>
-      </select></label>
-      <label>计算类型<select value={computeType ?? ''} onChange={(event) => setComputeType(event.target.value as ComputeType || null)}>
-        <option value="">模型默认</option>{['int8', 'int8_float16', 'float16', 'bfloat16'].map((type) => <option key={type}>{type}</option>)}
-      </select></label>
+      <label>推理设备<Select aria-label="推理设备" value={device ?? ''} onChange={(next) => setDevice(next as Device || null)}
+        options={[{ value: '', label: '服务默认' }, { value: 'auto', label: '自动' }, { value: 'cpu', label: 'CPU' }, { value: 'cuda', label: 'CUDA' }]} /></label>
+      <label>计算类型<Select aria-label="计算类型" value={computeType ?? ''} onChange={(next) => setComputeType(next as ComputeType || null)}
+        options={[{ value: '', label: '模型默认' }, ...['int8', 'int8_float16', 'float16', 'bfloat16'].map((type) => ({ value: type, label: type }))]} /></label>
       <p className="muted">音频始终留在本机。选择 DeepSeek 翻译时，待翻译字幕文本会发送到本机配置的 DeepSeek API（默认 api.deepseek.com）。API Key 由本地 .env 或环境变量提供。</p>
       <p className="muted">历史任务、原始字幕和已保存编辑存放在本机任务库。</p>
     </section>
@@ -229,17 +228,17 @@ export function SettingsPanel({ catalog, onCatalog, onError }: {
       </div>
       <div className="form-grid">
         <label>模型
-          <select value={modelDraft} onChange={(event) => { setModelDraft(event.target.value); setDeepseekState('idle') }}>
-            {modelOptions.map((id) => <option key={id} value={id}>{id}</option>)}
-          </select>
+          <Select aria-label="模型" value={modelDraft} onChange={(next) => { setModelDraft(next); setDeepseekState('idle') }}
+            options={modelOptions.map((id) => ({ value: id, label: id }))} />
         </label>
         <label>思考强度
-          <select value={thinkingDraft} onChange={(event) => { setThinkingDraft(event.target.value as DeepSeekThinking); setDeepseekState('idle') }}>
-            <option value="disabled">关闭（推荐，输出更稳定）</option>
-            <option value="low">低</option>
-            <option value="high">高</option>
-            <option value="max">最高</option>
-          </select>
+          <Select aria-label="思考强度" value={thinkingDraft} onChange={(next) => { setThinkingDraft(next as DeepSeekThinking); setDeepseekState('idle') }}
+            options={[
+              { value: 'disabled', label: '关闭（推荐，输出更稳定）' },
+              { value: 'low', label: '低' },
+              { value: 'high', label: '高' },
+              { value: 'max', label: '最高' },
+            ]} />
         </label>
       </div>
       <div className="button-row">

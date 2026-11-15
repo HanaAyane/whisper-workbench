@@ -1,23 +1,55 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-11T12:10:00Z",
+  "generatedAt": "2026-11-15T18:05:00Z",
   "title": "Design System: Whisper工作台",
   "extensions": {
     "colorMeta": {
       "paper": { "role": "neutral", "displayName": "纸底", "canonical": "#f4f6fb", "tonalRamp": ["#171b28", "#2a3142", "#3a4358", "#6d768c", "#a8b0c2", "#d5dbe8", "#f4f6fb", "#fbfcff"] },
+      "surface": { "role": "neutral", "displayName": "卡面", "canonical": "#f9fafd", "tonalRamp": ["#1b1f2c", "#2e3444", "#414a5e", "#727c92", "#aab2c4", "#d9dfeb", "#f9fafd", "#fdfdff"] },
+      "quiet": { "role": "neutral", "displayName": "静底", "canonical": "#e9edf6", "tonalRamp": ["#161a26", "#282e3e", "#39415a", "#69738c", "#a2abc0", "#cfd6e6", "#e9edf6", "#f6f8fc"] },
+      "ink": { "role": "neutral", "displayName": "墨色", "canonical": "#171b28", "tonalRamp": ["#0c0e16", "#171b28", "#232838", "#3a4358", "#5a6478", "#8b93a8", "#c5cbe0", "#f3f5ff"] },
+      "muted": { "role": "neutral", "displayName": "次墨", "canonical": "#3a4358", "tonalRamp": ["#12151f", "#1e2331", "#3a4358", "#545e76", "#7b849c", "#a8b0c4", "#c5cbe0", "#e8ebf4"] },
+      "faint": { "role": "neutral", "displayName": "弱墨", "canonical": "#5a6478", "tonalRamp": ["#1a1e2a", "#2b3140", "#454e63", "#5a6478", "#7e879c", "#a5adc0", "#c8cede", "#e9ecf4"] },
+      "line": { "role": "neutral", "displayName": "界线", "canonical": "#d5dbe8", "tonalRamp": ["#20242f", "#333a4a", "#4d5568", "#6f7890", "#98a1b6", "#c0c8d8", "#d5dbe8", "#eef1f7"] },
       "accent": { "role": "primary", "displayName": "主操作紫", "canonical": "#4d42b8", "tonalRamp": ["#1b1733", "#2c2670", "#3c328f", "#4d42b8", "#7a72d4", "#b1a6ff", "#e4e0fb", "#f6f4ff"] },
-      "status": { "role": "success", "displayName": "就绪", "canonical": "#0e5340", "tonalRamp": ["#06281f", "#0e5340", "#147a5c", "#1aa37a", "#4dca9e", "#9ee4cb", "#d7f6ea", "#f3fbf8"] },
-      "error": { "role": "danger", "displayName": "错误", "canonical": "#7c2038", "tonalRamp": ["#3d1020", "#7c2038", "#a83252", "#d45a78", "#ffb7c6", "#ffd5de", "#fff0f3", "#fff8f9"] }
+      "accent-strong": { "role": "primary", "displayName": "紫· pressed", "canonical": "#3d3396", "tonalRamp": ["#150f2b", "#241d5e", "#322a80", "#3d3396", "#6a61c4", "#a89eff", "#ddd8fa", "#f3f1ff"] },
+      "accent-ink": { "role": "primary", "displayName": "紫墨", "canonical": "#3c328f", "tonalRamp": ["#171232", "#272064", "#332b83", "#3c328f", "#6f66c8", "#aca3f5", "#e4e0fb", "#f5f3ff"] },
+      "accent-soft": { "role": "primary", "displayName": "紫软底", "canonical": "#e4e0fb", "tonalRamp": ["#241f45", "#3a3470", "#544c9e", "#7a72c4", "#a8a1e0", "#cdc8f0", "#e4e0fb", "#f6f4ff"] },
+      "status": { "role": "success", "displayName": "就绪绿", "canonical": "#0e5340", "tonalRamp": ["#06281f", "#0e5340", "#147a5c", "#1aa37a", "#4dca9e", "#9ee4cb", "#d7f6ea", "#f3fbf8"] },
+      "status-soft": { "role": "success", "displayName": "就绪绿软底", "canonical": "#dcefe6", "tonalRamp": ["#0a2b22", "#123f33", "#1d5a48", "#2f8468", "#5cb894", "#a5dcc6", "#dcefe6", "#f2faf6"] },
+      "error": { "role": "danger", "displayName": "错误红", "canonical": "#7c2038", "tonalRamp": ["#3d1020", "#7c2038", "#a83252", "#d45a78", "#ffb7c6", "#ffd5de", "#fff0f3", "#fff8f9"] },
+      "error-soft": { "role": "danger", "displayName": "错误红软底", "canonical": "#f7e3e9", "tonalRamp": ["#3a1420", "#5e2233", "#8a3a50", "#b8607a", "#e098ac", "#f2c4d0", "#f7e3e9", "#fdf4f6"] },
+      "warn": { "role": "warning", "displayName": "警示琥珀", "canonical": "#6b4a00", "tonalRamp": ["#2b1d00", "#4a3300", "#6b4a00", "#946a10", "#c49a3a", "#e6c878", "#f5ead0", "#fbf6e9"] },
+      "warn-soft": { "role": "warning", "displayName": "警示琥珀软底", "canonical": "#f5ead0", "tonalRamp": ["#2e2410", "#4a3a1a", "#6b5528", "#947a44", "#c4a86e", "#e6d3a0", "#f5ead0", "#fbf7ea"] },
+      "mark": { "role": "highlight", "displayName": "术语高亮", "canonical": "#f1dd95", "tonalRamp": ["#3d2c02", "#5e4506", "#8a6610", "#b88e2a", "#e0b850", "#f1dd95", "#f8eec4", "#fdf8e6"] },
+      "rail-solid": { "role": "neutral", "displayName": "玻璃实色退路", "canonical": "#e7ebf4", "tonalRamp": ["#1a1e28", "#2c3240", "#414a5c", "#6a7488", "#9aa3b6", "#c6cddc", "#e7ebf4", "#f5f7fb"] },
+      "paper-dark": { "role": "neutral", "displayName": "纸底·深", "canonical": "#191c26", "tonalRamp": ["#0d0f16", "#191c26", "#232838", "#3a4158", "#5a6478", "#8b93a8", "#c5cbe0", "#f3f5ff"] },
+      "ink-dark": { "role": "neutral", "displayName": "墨色·深", "canonical": "#f3f5ff", "tonalRamp": ["#191c26", "#2a3142", "#3a4358", "#6d768c", "#a8b0c2", "#d5dbe8", "#f3f5ff", "#fbfcff"] },
+      "accent-dark": { "role": "primary", "displayName": "主操作紫·深", "canonical": "#b1a6ff", "tonalRamp": ["#1b1733", "#2c2670", "#4a42a0", "#6f66c8", "#948ae8", "#b1a6ff", "#d8d2ff", "#f0eeff"] },
+      "accent-ink-dark": { "role": "primary", "displayName": "紫墨·深", "canonical": "#e4e0ff", "tonalRamp": ["#241f45", "#3a3470", "#544c9e", "#7a72c4", "#a8a1e0", "#cdc8f0", "#e4e0ff", "#f5f3ff"] },
+      "status-dark": { "role": "success", "displayName": "就绪绿·深", "canonical": "#9ee4cb", "tonalRamp": ["#06281f", "#0e5340", "#147a5c", "#1aa37a", "#4dca9e", "#9ee4cb", "#d7f6ea", "#f3fbf8"] },
+      "error-dark": { "role": "danger", "displayName": "错误红·深", "canonical": "#ffb7c6", "tonalRamp": ["#3d1020", "#7c2038", "#a83252", "#d45a78", "#ffb7c6", "#ffd5de", "#fff0f3", "#fff8f9"] }
     },
     "typographyMeta": {
-      "body": { "displayName": "正文", "purpose": "标签、表格和按钮。" },
-      "title": { "displayName": "页名", "purpose": "术语表和设置的页标题。" }
+      "body": { "displayName": "正文", "purpose": "界面正文、表格、按钮。13px 是全站基准。" },
+      "title": { "displayName": "页名", "purpose": "术语表和设置的页标题，全站唯一 18px。" },
+      "heading": { "displayName": "分区标题", "purpose": "卡片与分区标题。" },
+      "subtitle": { "displayName": "小节标题", "purpose": "小节标题。" },
+      "label": { "displayName": "标签", "purpose": "表单标签、说明行。" },
+      "caption": { "displayName": "辅助文字", "purpose": "表头、任务副标题、徽章。" },
+      "transcript": { "displayName": "字幕正文", "purpose": "当前字幕——全站最大的正文，因为它是工作对象。日语开启 palt。" },
+      "mono": { "displayName": "等宽", "purpose": "时间码、数值、提示词代码。等宽数字对齐。" }
     },
     "shadows": [
-      { "name": "sheet", "value": "0 12px 32px rgb(16 18 32 / 18%)", "purpose": "实底页面和背后的照片分开。" }
+      { "name": "primary-lift", "value": "0 1px 2px rgb(23 27 40 / .18)", "purpose": "只给主按钮，让它在实底控件里略微抬起。" },
+      { "name": "recording-ring", "value": "0 0 0 5px #f7e3e9", "purpose": "录音中的麦克风键，一圈软红晕。" },
+      { "name": "glass-edge", "value": "由 Glasswork 引擎生成（backdrop-filter 末尾 var(--glass-lens,)）", "purpose": "玻璃边缘位移折射，不手写。" }
     ],
     "motion": [
-      { "name": "none", "value": "none", "purpose": "状态变化不加编排过的入场动画。降低动态时关闭过渡。" }
+      { "name": "t-fast", "value": "120ms", "purpose": "控件状态过渡：悬停、按下、描边。" },
+      { "name": "t-base", "value": "180ms", "purpose": "浮层入场、主题切换、进度。" },
+      { "name": "ease-out", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "全站统一指数缓出。" },
+      { "name": "level", "value": "90ms linear", "purpose": "电平条高度——唯一的连续动效，跟手不跟缓动。" }
     ],
     "breakpoints": [
       { "name": "stack-forms", "value": "980px" },
@@ -29,35 +61,128 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "开始处理、预览匹配这类主操作。",
-      "html": "<button class=\"ds-btn-primary\">开始处理</button>",
-      "css": ".ds-btn-primary { background: #4d42b8; color: #fff; border: 1px solid #4d42b8; border-radius: 8px; min-height: 32px; padding: 5px 12px; font: 620 13px Segoe UI, Microsoft YaHei UI, sans-serif; } .ds-btn-primary:hover { background: #3d3396; } .ds-btn-primary:focus-visible { outline: 2px solid #4d42b8; outline-offset: 2px; }"
+      "description": "开始处理、预览匹配这类主操作。紫色只在这里、当前选中、进度和焦点上出现。",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg>开始处理</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; background: #4d42b8; color: #fff; border: 1px solid #4d42b8; border-radius: 8px; min-height: 32px; padding: 5px 12px; font: 620 13px 'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI',sans-serif; box-shadow: 0 1px 2px rgb(23 27 40 / .18); cursor: pointer; transition: background 120ms cubic-bezier(.16,1,.3,1); } .ds-btn-primary:hover { background: #3d3396; border-color: #3d3396; } .ds-btn-primary:active { filter: brightness(.94); } .ds-btn-primary:focus-visible { outline: 2px solid #4d42b8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "次操作：选择目录、清空列表、取消。",
+      "html": "<button class=\"ds-btn-default\">选择目录</button>",
+      "css": ".ds-btn-default { display: inline-flex; align-items: center; gap: 6px; background: #f3f5fb; color: #171b28; border: 1px solid #d5dbe8; border-radius: 8px; min-height: 32px; padding: 5px 12px; font: 620 13px 'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI',sans-serif; cursor: pointer; transition: background 120ms cubic-bezier(.16,1,.3,1), border-color 120ms cubic-bezier(.16,1,.3,1); } .ds-btn-default:hover { background: #edf0f8; border-color: #5a6478; } .ds-btn-default:active { background: #e3e8f4; } .ds-btn-default:focus-visible { outline: 2px solid #4d42b8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Solid Button",
+      "kind": "button",
+      "refersTo": "button-danger-solid",
+      "description": "不可撤销的确认：删除任务、覆盖导入。",
+      "html": "<button class=\"ds-btn-danger\">删除任务</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; gap: 6px; background: #7c2038; color: #fff; border: 1px solid #7c2038; border-radius: 8px; min-height: 32px; padding: 5px 12px; font: 620 13px 'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI',sans-serif; cursor: pointer; transition: filter 120ms cubic-bezier(.16,1,.3,1); } .ds-btn-danger:hover { filter: brightness(1.1); } .ds-btn-danger:focus-visible { outline: 2px solid #4d42b8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "行内操作：移除、关闭。透明底，悬停才出现底色。",
+      "html": "<button class=\"ds-btn-icon\" aria-label=\"移除\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg></button>",
+      "css": ".ds-btn-icon { display: inline-grid; place-items: center; width: 30px; height: 30px; background: transparent; color: #3a4358; border: 1px solid transparent; border-radius: 8px; cursor: pointer; transition: background 120ms cubic-bezier(.16,1,.3,1), color 120ms cubic-bezier(.16,1,.3,1); } .ds-btn-icon:hover { background: #edf0f8; color: #171b28; } .ds-btn-icon:focus-visible { outline: 2px solid #4d42b8; outline-offset: 2px; }"
     },
     {
       "name": "Nav Current",
       "kind": "nav",
       "refersTo": "button-nav-current",
-      "description": "左栏当前页。",
-      "html": "<button class=\"ds-nav-current\" aria-current=\"page\">新建</button>",
-      "css": ".ds-nav-current { display: flex; width: 100%; justify-content: flex-start; background: #e4e0fb; color: #3c328f; border: 1px solid transparent; border-radius: 8px; min-height: 32px; padding: 5px 8px; font: 620 13px Segoe UI, Microsoft YaHei UI, sans-serif; } .ds-nav-current:focus-visible { outline: 2px solid #4d42b8; outline-offset: 2px; }"
+      "description": "左栏当前页。浅紫底 + 紫墨字，aria-current=page。",
+      "html": "<button class=\"ds-nav-current\" aria-current=\"page\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg>新建</button>",
+      "css": ".ds-nav-current { display: flex; width: 100%; align-items: center; justify-content: flex-start; gap: 9px; background: #e4e0fb; color: #3c328f; border: 1px solid transparent; border-radius: 8px; min-height: 34px; padding: 6px 10px; font: 660 13px 'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI',sans-serif; cursor: pointer; } .ds-nav-current:focus-visible { outline: 2px solid #4d42b8; outline-offset: 2px; }"
     },
     {
       "name": "Text Field",
       "kind": "input",
+      "refersTo": "input-field",
+      "description": "词表 ID、待检查文本。标签在上，焦点换紫描边。",
+      "html": "<label class=\"ds-field\">词表 ID<input class=\"ds-input\" value=\"review-demo\" /></label>",
+      "css": ".ds-field { display: grid; gap: 4px; color: #171b28; font: 640 12px 'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI',sans-serif; } .ds-input { width: 100%; box-sizing: border-box; border: 1px solid #d5dbe8; background: #f9fafd; color: #171b28; border-radius: 8px; min-height: 32px; padding: 5px 10px; font: 400 13px 'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI',sans-serif; caret-color: #4d42b8; transition: border-color 120ms cubic-bezier(.16,1,.3,1); } .ds-input:hover { border-color: #5a6478; } .ds-input:focus { border-color: #4d42b8; outline: none; } .ds-input:focus-visible { outline: 2px solid #4d42b8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Select (custom dropdown)",
+      "kind": "input",
+      "refersTo": "select-trigger",
+      "description": "自绘 combobox + listbox。原生 select 的弹出层由系统绘制，CSS 管不到（实测选中项仍是 Windows 系统蓝）。真实列表用 createPortal 挂到 body 并 fixed 定位，避免被 overflow:hidden 的页面容器裁掉；此处为展开态的静态示意。",
+      "html": "<div class=\"ds-select\"><button class=\"ds-select-trigger\" role=\"combobox\" aria-expanded=\"true\"><span>仅日语转录</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"transform:rotate(180deg)\"><path d=\"m6 9 6 6 6-6\"/></svg></button><div class=\"ds-select-list\" role=\"listbox\"><div class=\"ds-select-option ds-selected\" role=\"option\" aria-selected=\"true\"><span>仅日语转录</span><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></div><div class=\"ds-select-option\" role=\"option\" aria-selected=\"false\"><span>日语转录 + 中文翻译</span></div></div></div>",
+      "css": ".ds-select { position: relative; width: 260px; font-family: 'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI',sans-serif; } .ds-select-trigger { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 32px; padding: 5px 10px; border: 1px solid #4d42b8; border-radius: 8px; background-color: #f9fafd; color: #171b28; font-size: 13px; text-align: left; cursor: pointer; } .ds-select-trigger svg { flex-shrink: 0; color: #3c328f; } .ds-select-trigger:focus-visible { outline: 2px solid #4d42b8; outline-offset: 2px; } .ds-select-list { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 40; padding: 4px; border: 1px solid #d5dbe8; border-radius: 10px; background: #f9fafd; box-shadow: 0 8px 24px rgb(16 18 32 / .16); } .ds-select-option { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 6px; font-size: 13px; color: #171b28; cursor: pointer; } .ds-select-option:hover { background: #edf0f8; } .ds-select-option.ds-selected { background: #e4e0fb; color: #3c328f; font-weight: 640; } .ds-select-option svg { flex-shrink: 0; color: #3c328f; }"
+    },
+    {
+      "name": "Settings Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "设置与术语表的容器。实底、1px 界线、无阴影。",
+      "html": "<section class=\"ds-card\"><h3 class=\"ds-card-title\">本地转录</h3><p class=\"ds-card-text\">音频仅在本机处理，默认不上传。</p></section>",
+      "css": ".ds-card { display: grid; gap: 10px; background: #f9fafd; border: 1px solid #d5dbe8; border-radius: 14px; padding: 16px; } .ds-card-title { margin: 0; color: #171b28; font: 680 14px/1.35 'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI',sans-serif; letter-spacing: -0.01em; } .ds-card-text { margin: 0; color: #3a4358; font: 400 13px/1.5 'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI',sans-serif; }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "pill-status",
+      "description": "就绪状态徽章。深字软底，全圆，无描边。",
+      "html": "<span class=\"ds-pill-ok\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>转录完成</span>",
+      "css": ".ds-pill-ok { display: inline-flex; align-items: center; gap: 4px; width: fit-content; background: #dcefe6; color: #0e5340; border: 1px solid transparent; border-radius: 100px; padding: 2px 9px; font: 650 11px 'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI',sans-serif; white-space: nowrap; }"
+    },
+    {
+      "name": "Transcript Segment",
+      "kind": "custom",
+      "refersTo": "segment-current",
+      "description": "签名组件：复核层级。左列原始输出（小、弱、静底），右列当前字幕（大、强、卡面 + 界线）。",
+      "html": "<div class=\"ds-segment\"><div class=\"ds-seg-head\"><span class=\"ds-timecode\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>00:00:04,120 → 00:00:07,880</span></div><div class=\"ds-seg-cols\"><div class=\"ds-seg-ref\"><small>原始输出</small><p lang=\"ja\">田中さんと渋谷で会いました。</p></div><div class=\"ds-seg-cur\"><small>当前字幕</small><p lang=\"ja\">田中さんと渋谷で会いました。</p></div></div></div>",
+      "css": ".ds-segment { background: #f9fafd; border: 1px solid #d5dbe8; border-radius: 10px; padding: 10px 12px; } .ds-seg-head { display: flex; margin-bottom: 8px; } .ds-timecode { display: inline-flex; align-items: center; gap: 5px; color: #3a4358; font: 640 11px ui-monospace,'Cascadia Code',Consolas,monospace; font-variant-numeric: tabular-nums; letter-spacing: .01em; } .ds-timecode svg { color: #5a6478; } .ds-seg-cols { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 10px; } .ds-seg-ref, .ds-seg-cur { min-width: 0; border-radius: 8px; padding: 8px 10px; } .ds-seg-ref { background: #e9edf6; } .ds-seg-cur { background: #f9fafd; border: 1px solid #d5dbe8; } .ds-seg-ref small, .ds-seg-cur small { font: 650 11px 'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI',sans-serif; letter-spacing: .02em; } .ds-seg-ref small { color: #3a4358; } .ds-seg-cur small { color: #171b28; } .ds-seg-ref p { margin: 4px 0 0; color: #3a4358; font: 400 12.5px/1.6 'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI',sans-serif; } .ds-seg-cur p { margin: 4px 0 0; color: #171b28; font: 400 14.5px/1.65 'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI',sans-serif; font-feature-settings: 'palt'; }"
+    },
+    {
+      "name": "Level Meter",
+      "kind": "custom",
       "refersTo": "button-primary",
-      "description": "词表 ID 和选择器共用的控件底。",
-      "html": "<label class=\"ds-field\">词表 ID<input class=\"ds-input\" value=\"demo\" /></label>",
-      "css": ".ds-field { display: grid; gap: 4px; color: #171b28; font: 640 12px Segoe UI, Microsoft YaHei UI, sans-serif; } .ds-input { border: 1px solid #d5dbe8; background: #f3f5fb; color: #171b28; border-radius: 8px; padding: 6px 8px; font: 400 13px Segoe UI, Microsoft YaHei UI, sans-serif; } .ds-input:focus-visible { outline: 2px solid #4d42b8; outline-offset: 2px; }"
+      "description": "签名交互：录音时十六条对数频段电平条随真实声音起伏。此处为静态示意（录音中）。",
+      "html": "<div class=\"ds-meter\" aria-hidden=\"true\"><i style=\"height:10.8px\"></i><i style=\"height:10.8px\"></i><i style=\"height:12.9px\"></i><i style=\"height:12.9px\"></i><i class=\"ds-lit\" style=\"height:14px\"></i><i class=\"ds-lit\" style=\"height:14px\"></i><i class=\"ds-lit\" style=\"height:14px\"></i><i class=\"ds-lit\" style=\"height:14px\"></i><i class=\"ds-lit\" style=\"height:11.3px\"></i><i class=\"ds-lit\" style=\"height:8.5px\"></i><i class=\"ds-lit\" style=\"height:6.6px\"></i><i class=\"ds-lit\" style=\"height:5.1px\"></i><i style=\"height:3.9px\"></i><i style=\"height:3px\"></i><i style=\"height:3px\"></i><i style=\"height:3px\"></i></div>",
+      "css": ".ds-meter { display: flex; align-items: flex-end; gap: 2px; height: 14px; } .ds-meter i { width: 3px; border-radius: 2px; background: #d5dbe8; transition: height 90ms linear, background 180ms cubic-bezier(.16,1,.3,1); } .ds-meter i.ds-lit { background: #7c2038; }"
     }
   ],
   "narrative": {
-    "northStar": "密的本地工作台",
-    "overview": "导航在左栏。正文是实底。玻璃只盖在有照片的栏和浮层上。",
-    "keyCharacteristics": ["左栏四个目的地", "正文不铺玻璃", "中文产品文案"],
-    "rules": [
-      { "name": "玻璃的位置", "body": "只给左栏、顶栏、弹窗和浮层。文稿区保持实底。", "section": "elevation" }
+    "northStar": "The Quiet Local Machine（安静的本地字幕机器）",
+    "overview": "这是一台放在窗边的本地字幕机器。界面退到任务后面：左栏承担导航，顶栏承担状态，右边整块实底纸面留给文稿。玻璃只出现在盖住照片的栏、顶栏、弹窗和浮层上——它是外壳的材质，不是内容的材质。正文、文件表、任务列表和设置全部实底，因为眼睛要在这上面停留很久，而折射会疲劳。\n\n密度是紧的：13px 正文、32px 控件、4/8/12/16 的间距节奏。一个窗口里同时看得见录音、文件表、模型与提交，不需要滚动去找主操作。颜色克制到近乎单色——冷调纸面与墨色承担全部层级，紫色只在主操作、当前选中、进度和焦点上出现。它的稀有就是它的意思。\n\n动效只回应状态变化：120–180ms 指数缓出，没有编排过的入场序列。唯一的例外是录音电平表——那是签名交互，十六条对数频段随真实声音起伏，证明麦克风真的在听。",
+    "keyCharacteristics": [
+      "左栏 168px 玻璃导航 + 42px 玻璃顶栏，右边整块实底工作区",
+      "单一紫色 accent，只给主操作、当前选中、进度与焦点",
+      "正文实底，玻璃只在栏、顶栏、弹窗与浮层",
+      "13px 系统无衬线正文，等宽只给时间码与数值",
+      "复核层级：原始输出是参考（小、弱），当前字幕是工作区（大、强）",
+      "录音电平表是唯一的连续动效，由 Web Audio 驱动"
     ],
-    "dos": ["保持 4.5:1 的文字对比。", "降低透明度时改实色。"],
-    "donts": ["不要加大标题。", "不要把波浪图当背景。", "不要编造采样率。"]
+    "rules": [
+      { "name": "The One Voice Rule", "body": "紫色只出现在主操作、当前选中、进度和焦点上。装饰图标用弱墨，次要文字用次墨。一支颜色被用在所有地方，就等于没有颜色。", "section": "colors" },
+      { "name": "The Solid Floor Rule", "body": "每一组文字配对都在实底上验证过 ≥ 4.5:1。玻璃上的文字用实色令牌，不用透明度估算——玻璃背后的照片会变，对比度不能跟着变。", "section": "colors" },
+      { "name": "The Weight-Not-Size Rule", "body": "层级优先用字重（400 → 540 → 640 → 680）和颜色（faint → muted → ink）建立。把字放大是最后手段，只有当前字幕正文配得上 14.5px。", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "实底表面静止时是平的。没有卡片阴影，没有悬浮托举。深度是明度差和界线，不是投影。", "section": "elevation" },
+      { "name": "The Glass Boundary Rule", "body": "玻璃只给左栏、顶栏、弹窗和浮层。文稿编辑区、文件表、任务列表、设置正文永远实底。prefers-reduced-transparency: reduce 时全部退回实色并关掉 backdrop-filter。", "section": "elevation" }
+    ],
+    "dos": [
+      "Do 把新的常驻导航放进左栏，设置留在栏底。",
+      "Do 玻璃只加在盖住照片的栏、顶栏、弹窗和浮层上。",
+      "Do 保持现有中文文案和现有任务、导出、术语表接线。",
+      "Do 用实色令牌保证玻璃上的文字对比度，不用透明度估算。",
+      "Do 让紫色只出现在主操作、当前选中、进度和焦点上。",
+      "Do 用字重和颜色建立层级，把字号留给当前字幕正文。",
+      "Do 在 prefers-reduced-transparency: reduce 时把玻璃退回实色。"
+    ],
+    "donts": [
+      "Don't 在文稿编辑区铺玻璃。",
+      "Don't 给实底卡片加阴影托举。",
+      "Don't 把紫色用在装饰图标或次要文字上。",
+      "Don't 恢复波浪壁纸或装饰性大标题。",
+      "Don't 加编排过的页面入场动画——动效只回应状态变化。",
+      "Don't 在没有文件头数据时编造采样率。",
+      "Don't 用 window.confirm——不可撤销的操作走玻璃确认浮层。",
+      "Don't 用原生 <select>——弹出层配色由系统决定，CSS 改不动，统一走 Select.tsx。",
+      "Don't 在带 background-image 的元素上用 background 简写改底色——它会连带重置 image / repeat / position，把单个箭头变成满框平铺。改 background-color。"
+    ]
   }
 }

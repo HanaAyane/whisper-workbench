@@ -4,6 +4,8 @@ import type { DesktopJob, Glossary, JobOptions, MediaCheck, ModelInfo } from '..
 import { exportFormats, mediaExtensions, type ExportFormat } from '../../shared/api'
 import { activeJob, byteLabel, errorText, sampleLabel, timeLabel } from '../format'
 import { useWorkbench } from '../store'
+import { useMicLevel } from '../useMicLevel'
+import { Select } from './Select'
 
 interface Props {
   models: ModelInfo[]
@@ -37,6 +39,8 @@ export function RecorderPanel({ models, glossaries, connected, onCreated, onErro
   const [keep, setKeep] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [dragging, setDragging] = useState(false)
+  const [micStream, setMicStream] = useState<MediaStream | null>(null)
+  const levels = useMicLevel(micStream, status === 'recording')
   const [selectedModel, setModel] = useState('')
   const [glossary, setGlossary] = useState('')
   const [mode, setMode] = useState<JobOptions['mode']>('transcribe')
@@ -99,6 +103,7 @@ export function RecorderPanel({ models, glossaries, connected, onCreated, onErro
     let stream: MediaStream | undefined
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      setMicStream(stream)
       if (!mounted.current) {
         stream.getTracks().forEach((track) => track.stop())
         return
@@ -123,6 +128,7 @@ export function RecorderPanel({ models, glossaries, connected, onCreated, onErro
       capture.onstop = () => {
         capture.stream.getTracks().forEach((track) => track.stop())
         recorder.current = null
+        setMicStream(null)
         if (!mounted.current) return
         setElapsed(Date.now() - startTime.current)
         setStatus('idle')
@@ -137,6 +143,7 @@ export function RecorderPanel({ models, glossaries, connected, onCreated, onErro
       setStatus('recording')
     } catch {
       stream?.getTracks().forEach((track) => track.stop())
+      setMicStream(null)
       setStatus('idle')
       onError('无法访问麦克风，请检查系统录音权限和输入设备。')
     }
@@ -244,7 +251,10 @@ export function RecorderPanel({ models, glossaries, connected, onCreated, onErro
           {status === 'recording' ? <Square size={18} fill="currentColor" /> : <Mic size={20} />}
         </button>
         <strong className="clock">{timeLabel(elapsed)}</strong>
-        <span className="muted">{status === 'recording' ? '正在录音' : status === 'opening' ? '等待麦克风' : recording ? '录音已就绪' : '麦克风录音'}</span>
+        <div className="level-meter" aria-hidden="true">
+          {levels.map((level, index) => <i key={index} className={level > 0.08 ? 'lit' : ''} style={{ height: `${3 + level * 11}px` }} />)}
+        </div>
+        <span className="mic-status">{status === 'recording' ? '正在录音' : status === 'opening' ? '等待麦克风' : recording ? '录音已就绪' : '麦克风录音'}</span>
       </div>
       <button type="button" className={`drop-area ${dragging ? 'dragging' : ''}`} disabled={busy}
         onClick={() => void selectFiles(window.api.pickAudioFiles())}
@@ -257,9 +267,9 @@ export function RecorderPanel({ models, glossaries, connected, onCreated, onErro
           if (event.dataTransfer.files.length === 0) { onError('请拖入至少一个媒体文件。'); return }
           void selectFiles(window.api.registerDroppedAudios(Array.from(event.dataTransfer.files)))
         }}>
-        <Upload size={18} />
+        <Upload size={20} />
         <strong>拖入多个文件，或点击多选</strong>
-        <span className="muted">{mediaExtensions.map((extension) => extension.toUpperCase()).join(' / ')}</span>
+        <span className="muted formats">{mediaExtensions.map((extension) => extension.toUpperCase()).join(' / ')}</span>
       </button>
     </div>
 
@@ -274,7 +284,9 @@ export function RecorderPanel({ models, glossaries, connected, onCreated, onErro
       <table className="file-table">
         <thead><tr><th>名称</th><th>采样</th><th>体积</th><th>状态</th><th><span className="sr-only">操作</span></th></tr></thead>
         <tbody>
-          {rows.length === 0 ? <tr><td className="empty-files" colSpan={5}>还没有待提交的文件。录音或拖入媒体后，会列在这里。</td></tr>
+          {rows.length === 0 ? <tr><td className="empty-files" colSpan={5}>
+            <span className="empty-state"><FileAudio size={20} /><strong>还没有待提交的文件</strong><p>录音或拖入媒体后，会列在这里，逐项校验后再提交。</p></span>
+          </td></tr>
             : rows.map((row) => {
               const state = rowStatus(row)
               const job = row.jobId ? jobs[row.jobId] : undefined
@@ -304,21 +316,17 @@ export function RecorderPanel({ models, glossaries, connected, onCreated, onErro
 
     <div className="compose-bar">
       <div className="form-grid capture-form">
-        <label>转录模型<select value={modelId} onChange={(event) => setModel(event.target.value)} disabled={submitting}>
-          {!modelId && <option value="">暂无可用模型</option>}
-          {models.map((model) => <option key={model.id} value={model.id} disabled={!model.ok}>{model.label}{model.ok ? '' : '（文件缺失）'}</option>)}
-        </select></label>
-        <label>处理模式<select value={mode} onChange={(event) => setMode(event.target.value as JobOptions['mode'])} disabled={submitting}>
-          <option value="transcribe">仅日语转录</option><option value="translate">日语转录 + 中文翻译</option>
-        </select></label>
-        <label>应用词表<select value={glossaries.some((item) => item.id === glossary) ? glossary : ''} onChange={(event) => setGlossary(event.target.value)} disabled={submitting}>
-          <option value="">不使用词表</option>{glossaries.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}
-        </select></label>
+        {/* label 包裹 button 不建立读屏关联，Select 必须自带 aria-label。 */}
+        <label>转录模型<Select aria-label="转录模型" value={modelId} onChange={setModel} disabled={submitting} placeholder="暂无可用模型"
+          options={models.map((model) => ({ value: model.id, label: `${model.label}${model.ok ? '' : '（文件缺失）'}`, disabled: !model.ok }))} /></label>
+        <label>处理模式<Select aria-label="处理模式" value={mode} onChange={(next) => setMode(next as JobOptions['mode'])} disabled={submitting}
+          options={[{ value: 'transcribe', label: '仅日语转录' }, { value: 'translate', label: '日语转录 + 中文翻译' }]} /></label>
+        <label>应用词表<Select aria-label="应用词表" value={glossaries.some((item) => item.id === glossary) ? glossary : ''} onChange={setGlossary} disabled={submitting}
+          options={[{ value: '', label: '不使用词表' }, ...glossaries.map((item) => ({ value: item.id, label: item.name }))]} /></label>
       </div>
       {rows.length > 0 && <div className="form-grid capture-form">
-        <label>批量输出格式<select value={batchFormat} onChange={(event) => setBatchFormat(event.target.value as ExportFormat)} disabled={submitting}>
-          {exportFormats.map((item) => <option key={item} value={item}>{item.toUpperCase()}</option>)}
-        </select></label>
+        <label>批量输出格式<Select aria-label="批量输出格式" value={batchFormat} onChange={(next) => setBatchFormat(next as ExportFormat)} disabled={submitting}
+          options={exportFormats.map((item) => ({ value: item, label: item.toUpperCase() }))} /></label>
         <label>字幕输出目录
           <div className="button-row">
             <span className="muted path-ellipsis">{outputDir ?? '未选择（批量转录前必选）'}</span>

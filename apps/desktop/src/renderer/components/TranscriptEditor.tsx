@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Clock3, Pencil, Undo2 } from 'lucide-react'
+import { AudioLines, Check, Clock3, Pencil, Undo2 } from 'lucide-react'
 import type { DesktopJob, ReviewHit, Segment, SegmentEdit } from '../../shared/api'
 import { errorText, timeLabel } from '../format'
 import { Highlight, policyLabel } from './Highlight'
@@ -41,12 +41,12 @@ function TranscriptRow({ jobId, segment, onError }: { jobId: string; segment: Se
       </div>}
     </div>
     <div className="segment-columns">
-      <div className="segment-content">
+      <div className="segment-content reference">
         <small>模型原始输出</small>
         <p lang="ja">{segment.raw_text}</p>
         {segment.raw_translation !== null && <p>{segment.raw_translation}</p>}
       </div>
-      <div className="segment-content">
+      <div className="segment-content current">
         <small>当前字幕</small>
         {draft ? <div className="stack">
           <textarea lang="ja" aria-label="编辑日语原文" rows={2} disabled={saving} value={draft.text} onChange={(event) => setDraft({ ...draft, text: event.target.value })} />
@@ -86,7 +86,7 @@ export function TranscriptEditor({ job, onError }: { job?: DesktopJob; onError(m
       {job && <span className="label-pill">{job.mode === 'translate' ? '日语 / 中文' : '日语'}</span>}
     </div>
     {job?.recorded_path && <p className="saved-path">录音副本 · {job.recorded_path}</p>}
-    {empty ? <div className="empty-transcript"><p>{note}</p></div>
+    {empty ? <div className="empty-transcript empty-state"><AudioLines size={22} /><strong>字幕复核</strong><p>{note}</p></div>
       : <div className="segments">{job.segments.map((segment) =>
         <TranscriptRow key={`${job.id}-${segment.id}`} jobId={job.id} segment={segment} onError={onError} />,
       )}</div>}
